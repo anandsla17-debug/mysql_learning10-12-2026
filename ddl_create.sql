@@ -44,6 +44,9 @@ delete from studentfeedback where `student gender`="F";
 -- alter =>ddl
 alter table studentfeedback add primary key(student_id);
 
+-- drop primary key
+alter table studentfeedback drop primary key;
+
 insert into studentfeedback (student_id,phone) value(1,2345432345); 
 
 -- dql=>(data query language)

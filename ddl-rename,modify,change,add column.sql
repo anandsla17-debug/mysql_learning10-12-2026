@@ -30,6 +30,12 @@ alter table product rename column price to product_price;
  alter table product change column product_price price float;
  
  desc product; -- table in column datatype
- 
+ show create table product;
 
+-- truncate easy all record
+truncate studentfeedback; -- fast
+delete from studentfeedback; -- slow   -- safe => disable 
+-- drop 
+drop table users;
+alter table product  drop column ex_date;
 
