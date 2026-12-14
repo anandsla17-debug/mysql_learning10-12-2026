@@ -14,6 +14,8 @@ alter table product add column company_name varchar(150);  -- add  last  column
 alter table product add column ex_date date after product_name; -- specify column after provide column
 alter table product add column package_date date first; -- add first column
 
+
+
 -- alter rename  table rename  and column
 -- table name
 rename table user to users;
@@ -38,4 +40,9 @@ delete from studentfeedback; -- slow   -- safe => disable
 -- drop 
 drop table users;
 alter table product  drop column ex_date;
+
+-- exist column position =>modify or change
+alter table product modify column code varchar(10) first;
+alter table product modify column price float after product_name;
+alter table product change column price prices double after code;
 
