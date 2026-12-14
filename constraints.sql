@@ -5,9 +5,10 @@ use mysqllearning10;
 create table employee(
 emp_id int primary key auto_increment ,
 working_time  varchar(20)  default "not assign time",
-phoneno bigint   unique key,
+phoneno bigint   ,
 emp_name varchar(100) not null,
-age int constraint age_check check(18<=age)
+age int constraint age_check check(18<=age),
+constraint phone_unique unique key(emp_name)
 );
 
 insert into employee(phoneno,emp_name,age) value(1234567658,"mic",18);
