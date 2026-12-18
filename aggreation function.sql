@@ -130,7 +130,8 @@ value(106, 1105,  'Mahalakshmi', 78000, 'Manager');
 select sum(staff_salary) from staff_table ;
 
 select count(staff_role) ,staff_role from staff_table group by staff_role;
-select sum(staff_salary) ,staff_role from staff_table group by staff_role;
+select sum(staff_salary) ,staff_role from staff_table group by staff_role
+ having sum(staff_salary)=856000;
 select avg(staff_salary),staff_role from staff_table group by staff_role;
 select min(staff_salary),staff_role from staff_table group by staff_role;
 
@@ -146,3 +147,15 @@ select * from staff_table order by id asc limit 1,20; -- limit positon =>offset,
 -- select that time remove duplicate
 select distinct(staff_role) from staff_table;
 
+-- where -> it use without group by or before group by
+-- having => it will be use after group by
+
+
+select count(staff_role) ,staff_role from staff_table group by staff_role 
+having count(staff_role)>10  ;
+select max(staff_salary) ,staff_role from staff_table   group by staff_role
+having max(staff_salary)!=37000;
+select max(staff_salary) from staff_table ;
+
+select staff_salary, staff_role from staff_table
+where staff_salary<78000 order by staff_salary desc  ; 
