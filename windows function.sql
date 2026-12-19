@@ -23,6 +23,9 @@
  -- ntile
  select *,ntile(3) over(partition by staff_role) as staff_ntile from staff_table;
  
+ select *,lead(staff_name) over() as staff_lead from staff_table;
+  select *,lag(staff_name) over() as staff_lead from staff_table;
+  
  -- aggreate function
  select count(*),staff_role from staff_table where staff_role="Developer";
  select count(*),staff_role from staff_table group by staff_role limit 1;
