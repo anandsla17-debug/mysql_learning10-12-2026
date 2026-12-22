@@ -49,3 +49,19 @@ where staff_salary=(select max(staff_salary) from
 update staff_table set staff_salary=staff_salary+1000 
 where staff_salary
 =(select min(staff_salary) from (select staff_salary from staff_table) as salary);
+
+
+   update staff_table set staff_role="HR" where id=(select id from
+    (select id from staff_table order by staff_id desc limit 1)
+    as find_id);
+
+-- min
+delete from staff_table where staff_salary=(select min(staff_salary) from
+( select staff_salary from staff_table) as salary);
+select min(staff_salary) from staff_table;
+delete from staff_table where staff_salary=(select staff_salary from
+(select staff_salary from staff_table order by staff_salary asc limit 1) as salary);
+
+
+
+
