@@ -43,3 +43,29 @@ end //
 delimiter ;
 call tracker(107,1200,"2026-12-23","joe",25000,"HR");
 
+
+-- out 
+
+delimiter //
+create procedure deletebyid( in ids int,out names varchar(50))
+begin
+select staff_name into names from staff_table where id=ids;
+delete from staff_table where id =ids;
+end //
+delimiter ;
+
+call deletebyid(105,@names);
+select @names;
+
+
+delimiter //
+create procedure update_amount(in ids int,inout staff_salarys double )
+begin
+update staff_table set staff_salary=staff_salary+staff_salarys where id=ids;
+select staff_salary into staff_salarys from staff_table where id=ids;
+end //
+delimiter ;
+
+set @amount=1000;
+call update_amount(1,@amount);
+select @amount;
