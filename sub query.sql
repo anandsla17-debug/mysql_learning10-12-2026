@@ -65,3 +65,11 @@ delete from staff_table where staff_salary=(select staff_salary from
 
 
 
+-- explain
+update staff_table set staff_salary=staff_salary-10000 
+where staff_salary=(select max(staff_salary) from
+(select staff_salary from
+ staff_table)
+ as salary);
+ 
+
