@@ -69,3 +69,6 @@ delimiter ;
 set @amount=1000;
 call update_amount(1,@amount);
 select @amount;
+
+
+drop procedure update_amounts;
