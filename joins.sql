@@ -83,7 +83,15 @@
  alter table teacher rename column teacher_id to id;
  select s1.id as student,t1.id as staff,t1.teacher_subject,
  t1.teacher_ex,s1.student_subject,s1.student_mark  from student as s1 
- inner join teacher as t1 
+inner join teacher as t1 
  on s1.id=t1.id;
+ 
+ 
+ -- self
+ 
+ select  l1.staff_salary ,l1.staff_name from staff_table as l1 
+ inner join
+ staff_table as r1 on l1.staff_salary!=r1.staff_salary;
+ 
  
  
